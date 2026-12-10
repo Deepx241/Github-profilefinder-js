@@ -13,7 +13,13 @@ async function loadRepositories(username) {
         );
 
         if (!response.ok) {
-            throw new Error("Could not load repositories.");
+
+            if (response.status === 403 || response.status === 429) {
+                throw new Error("Repository API rate limit reached. Try again later.");
+            }
+
+            throw new Error("Unable to load repositories.");
+
         }
 
         const repositories = await response.json();
@@ -62,7 +68,11 @@ async function loadRepositories(username) {
 
     } catch (error) {
 
-        repoContainer.textContent = error.message;
+        repoContainer.textContent =
+            error instanceof TypeError
+                ? "Network error while loading repositories."
+                : error.message;
 
     }
+
 }
