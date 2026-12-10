@@ -1,0 +1,78 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>GitHub Profile Finder</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>GitHub Profile Finder</h1>
+
+        <p class="subtitle">
+            Search any GitHub user and explore their profile.
+        </p>
+
+        <div class="search-box">
+
+            <input
+                type="text"
+                id="username"
+                placeholder="Enter GitHub username..."
+            >
+
+            <button id="searchBtn">Search</button>
+
+        </div>
+
+        <p id="message"></p>
+
+        <div id="profile" class="profile-card hidden">
+
+            <img id="avatar" src="" alt="Profile picture">
+
+            <h2 id="name"></h2>
+
+            <p id="usernameText"></p>
+
+            <p id="bio"></p>
+
+            <div class="stats">
+
+                <div>
+                    <h3 id="followers">0</h3>
+                    <p>Followers</p>
+                </div>
+
+                <div>
+                    <h3 id="following">0</h3>
+                    <p>Following</p>
+                </div>
+
+                <div>
+                    <h3 id="repos">0</h3>
+                    <p>Repositories</p>
+                </div>
+
+            </div>
+
+            <a id="profileLink" href="#" target="_blank">
+                View GitHub Profile
+            </a>
+
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
