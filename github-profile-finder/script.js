@@ -1,6 +1,7 @@
 
 const usernameInput = document.getElementById("username");
 const searchBtn = document.getElementById("searchBtn");
+const clearBtn = document.getElementById("clearBtn");
 const message = document.getElementById("message");
 
 const profile = document.getElementById("profile");
@@ -17,6 +18,8 @@ const profileLink = document.getElementById("profileLink");
 const repoContainer = document.getElementById("repositories");
 
 
+// Handle API errors
+
 function getErrorMessage(response) {
 
     if (response.status === 404) {
@@ -24,7 +27,7 @@ function getErrorMessage(response) {
     }
 
     if (response.status === 403 || response.status === 429) {
-        return "GitHub API rate limit reached. Please try again later.";
+        return "GitHub API rate limit reached. Try again later.";
     }
 
     return "Something went wrong. Please try again.";
@@ -32,30 +35,48 @@ function getErrorMessage(response) {
 }
 
 
-searchBtn.addEventListener("click", async function () {
+// Clear previous results
+
+function clearResults() {
+
+    profile.hidden = true;
+    repoContainer.innerHTML = "";
+    message.textContent = "";
+
+    avatar.src = "";
+    name.textContent = "";
+    usernameText.textContent = "";
+    bio.textContent = "";
+
+    followers.textContent = "0";
+    following.textContent = "0";
+    repos.textContent = "0";
+
+    profileLink.href = "#";
+
+}
+
+
+// Main search function
+
+async function searchUser() {
 
     const username = usernameInput.value.trim();
 
-    // Validate empty input
-
     if (username === "") {
+        clearResults();
         message.textContent = "Please enter a GitHub username.";
-        profile.hidden = true;
-        repoContainer.innerHTML = "";
         return;
     }
 
-    // Show loading state
+    clearResults();
 
     searchBtn.disabled = true;
     searchBtn.textContent = "Searching...";
+
     message.textContent = "Fetching GitHub profile...";
-    profile.hidden = true;
-    repoContainer.innerHTML = "";
 
     try {
-
-        // Fetch profile data
 
         const response = await fetch(
             `https://api.github.com/users/${encodeURIComponent(username)}`
@@ -85,7 +106,7 @@ searchBtn.addEventListener("click", async function () {
         profile.hidden = false;
         message.textContent = "";
 
-        // Fetch repositories
+        // Display repositories
 
         await loadRepositories(userData.login);
 
@@ -101,11 +122,38 @@ searchBtn.addEventListener("click", async function () {
 
     } finally {
 
-        // Restore button after request
-
         searchBtn.disabled = false;
         searchBtn.textContent = "Search";
 
     }
+
+}
+
+
+// Search button click
+
+searchBtn.addEventListener("click", searchUser);
+
+
+// Search when Enter is pressed
+
+usernameInput.addEventListener("keydown", function(event) {
+
+    if (event.key === "Enter") {
+        searchUser();
+    }
+
+});
+
+
+// Clear button click
+
+clearBtn.addEventListener("click", function() {
+
+    usernameInput.value = "";
+
+    clearResults();
+
+    usernameInput.focus();
 
 });
